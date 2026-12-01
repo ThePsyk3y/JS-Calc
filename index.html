@@ -1,78 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://fonts.googleapis.com/css?family=Lato:100,300,600"
-      rel="stylesheet"
-    />
-    <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="./css/main.css" />
-    <title>JS-Calc</title>
-  </head>
-  <body>
-    <header>
-      <div class="nav-bar">
-        <h1 id="title"><big id="js-text">JS</big> <small>Calc</small></h1>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101113">
+  <meta name="description" content="A colorful scientific calculator with keyboard controls, history, graphing, and an optional AI tutor.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>JS-Calc — Scientific Calculator</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/browser-bridge.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="JS-Calc home"><span class="brand-mark">JS</span><span>Calc</span></a>
+      <div class="topbar-actions">
+        <span class="keyboard-hint"><kbd>⌘</kbd><kbd>K</kbd><span>shortcuts</span></span>
+        <button class="graph-launch" id="graph-open" aria-haspopup="dialog"><span>⌁</span> Graph</button>
+        <button class="ai-launch" id="ai-open" aria-haspopup="dialog"><span class="ai-sparkle">✳</span> Ask AI</button>
+        <button class="icon-button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
       </div>
     </header>
 
-    <main class="wrapper clearfix">
-      <div class="calc-panel">
-        <div class="number-view">
-          <input id="digits" value = "" disabled>
+    <div class="workspace">
+      <section class="calculator" aria-label="Scientific calculator">
+        <div class="calculator-topline"><div class="angle-toggle" role="group" aria-label="Angle unit"><button id="deg-toggle" class="selected" aria-pressed="true">DEG</button><button id="rad-toggle" aria-pressed="false">RAD</button></div></div>
+        <div class="display" id="display" aria-live="polite">
+          <div class="expression-line" id="expression" aria-label="Expression">&nbsp;</div>
+          <div class="result-line"><span class="result-value" id="result">0</span><button class="copy-button" id="copy-result" aria-label="Copy result" title="Copy result"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div>
+          <div class="memory-indicator" id="memory-indicator" hidden> M <span id="memory-value">0</span></div>
         </div>
-        <div class="number-buttons">
-          <div class="base-num">
-          <button value="7" id="btn-7">7</button>
-          <button value="8" id="btn-8">8</button>
-          <button value="9" id="btn-9">9</button>
+        <div class="keypad" id="keypad" aria-label="Calculator keys">
+          <button class="key utility" data-action="memory-clear" title="Clear memory">MC</button><button class="key utility" data-action="memory-recall" title="Recall memory">MR</button><button class="key utility" data-action="memory-add" title="Add to memory">M+</button><button class="key utility" data-action="memory-subtract" title="Subtract from memory">M−</button><button class="key utility" data-action="history-toggle" title="Toggle history">HIST</button>
+          <button class="key function" data-insert="(" aria-label="Open parenthesis">(</button><button class="key function" data-insert=")" aria-label="Close parenthesis">)</button><button class="key function" data-action="percent">%</button><button class="key danger" data-action="clear">AC</button><button class="key danger" data-action="backspace" aria-label="Delete last character">⌫</button>
+          <button class="key function" data-insert="sin(" aria-label="Sine">sin</button><button class="key function" data-insert="cos(" aria-label="Cosine">cos</button><button class="key function" data-insert="tan(" aria-label="Tangent">tan</button><button class="key function" data-insert="sqrt(" aria-label="Square root">√x</button><button class="key function" data-insert="^2" aria-label="Square">x²</button>
+          <button class="key function" data-insert="ln(" aria-label="Natural logarithm">ln</button><button class="key function" data-insert="log(" aria-label="Base ten logarithm">log</button><button class="key function" data-insert="!" aria-label="Factorial">n!</button><button class="key function" data-insert="^" aria-label="Power">xʸ</button><button class="key operator" data-insert="÷" aria-label="Divide">÷</button>
+          <button class="key number" data-insert="7">7</button><button class="key number" data-insert="8">8</button><button class="key number" data-insert="9">9</button><button class="key operator" data-action="sign" aria-label="Change sign">+/−</button><button class="key operator" data-insert="×" aria-label="Multiply">×</button>
+          <button class="key number" data-insert="4">4</button><button class="key number" data-insert="5">5</button><button class="key number" data-insert="6">6</button><button class="key operator" data-insert="−" aria-label="Subtract">−</button><button class="key operator" data-insert="+" aria-label="Add">+</button>
+          <button class="key number" data-insert="1">1</button><button class="key number" data-insert="2">2</button><button class="key number" data-insert="3">3</button><button class="key number" data-insert="π" aria-label="Pi">π</button><button class="key number" data-insert="e">e</button>
+          <button class="key number zero" data-insert="0">0</button><button class="key number" data-insert=".">.</button><button class="key function" data-action="ans">ANS</button><button class="key equals" data-action="equals" aria-label="Calculate">=</button>
         </div>
-          <div class="row2-num">
-          <button value="4" id="btn-4">4</button>
-          <button value="5" id="btn-5">5</button>
-          <button value="6" id="btn-6">6</button>
-        </div>
-        <div class="row3-num">
-          <button value="1" id="btn-1">1</button>
-          <button value="2" id="btn-2">2</button>
-          <button value="3" id="btn-3">3</button>
-        </div>
-        <div class="row4-num">
-          <button value="0" id="btn-0">0</button>
-          <button id="btn-int" value="-">&plusmn;</button>
-          <button id="btn-decimal" value=".">.</button>
-        </div>
-        </div>
-        <div class="operator-buttons">
-          <div class="column2-op">
-            <button id="btn-mul">&times;</button>
-            <button id="btn-div">&divide;</button>
-            <button id="btn-res">&equals;</button>
-          </div>
-          <div class="base-op">
-            <button id="btn-add">&plus;</button>
-            <button id="btn-sub">&minus;</button>
-            <button id="btn-sqrt">&Sqrt;</button>
-            <button id="btn-sqr">x<sup><small>2</small></sup></button>
-          </div>
-        </div>
-        <div class="memory-buttons">
-          <button id="btn-ent-clear">C<small><sub>E</sub></small></button>
-          <div class="mem-col2"><button id="btn-clear">C</button></div>
-        </div>
-
-        <hr id="mem-btn-sep">
-
-      </div>
-    </main>
-
-    <footer>
-      <div class="foot-bar">
-        <div id="credit"> Made by <b><a href="http://github.com/ThePsyk3y" target="_blank" id="gh-link">Psyk3y</a></b> (<i>Souradeep</i>)</div>
-      </div>
-    </footer>
-  </body>
-  <script src="js/app.js"></script>
+        <div class="calculator-footer"><button id="clear-history" class="text-button">Clear history</button></div>
+      </section>
+      <aside class="history-panel" aria-label="Calculation history">
+        <div class="history-heading"><h2>History</h2><button class="icon-button small" id="history-clear-icon" aria-label="Clear history" title="Clear history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button></div>
+        <div class="history-list" id="history-list"><div class="empty-history"><p>No calculations yet.</p></div></div>
+      </aside>
+    </div>
+    <footer class="page-footer"><span>Made by <b><a id="gh-link" href="https://github.com/ThePsyk3y" target="_blank" rel="noreferrer">Psyk3y</a></b> (Souradeep)</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="graph-dialog" id="graph-dialog" aria-labelledby="graph-title">
+    <section class="graph-window">
+      <header class="graph-header"><div><h2 id="graph-title">Graph</h2></div><button class="icon-button" id="graph-close" aria-label="Close graph explorer">×</button></header>
+      <form id="graph-form" class="graph-controls">
+        <label for="graph-expressions">Functions <span>One per line · up to 5</span></label>
+        <textarea id="graph-expressions" rows="2" maxlength="500" spellcheck="false" placeholder="sin(x)&#10;x^2 / 10">sin(x)</textarea>
+        <div class="graph-range-row"><label for="graph-x-min">x minimum</label><input id="graph-x-min" type="number" value="-10" step="any"><label for="graph-x-max">x maximum</label><input id="graph-x-max" type="number" value="10" step="any"><button class="graph-plot" type="submit">Plot graph</button></div>
+      </form>
+      <div class="graph-toolbar"><div class="graph-zoom"><button type="button" id="graph-zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="graph-zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="graph-reset" title="Reset view">Reset view</button></div><span id="graph-angle-note">Trig uses DEG</span><span id="graph-coordinates" aria-live="polite">Move over the graph to inspect a point</span></div>
+      <div class="graph-canvas-wrap"><canvas id="graph-canvas" role="img" aria-label="Graph of the entered functions"></canvas><div class="graph-empty" id="graph-empty">Enter a function using <code>x</code>, then select <strong>Plot graph</strong>.</div></div>
+      <div class="graph-legend" id="graph-legend"></div>
+      <p class="graph-help">Use <code>sin(x)</code>, <code>x^2</code>, or <code>sqrt(x)</code>. Scroll to zoom; drag to pan.</p>
+    </section>
+  </dialog>
+  <dialog class="shortcuts-dialog" id="shortcuts-dialog"><form method="dialog"><button class="icon-button close-dialog" aria-label="Close">×</button><h2>Keyboard shortcuts</h2><div class="shortcut-row"><span>Enter</span><span>Calculate</span></div><div class="shortcut-row"><span>Esc</span><span>Clear everything</span></div><div class="shortcut-row"><span>Backspace</span><span>Delete last character</span></div><div class="shortcut-row"><span>0–9 + operators</span><span>Type an expression</span></div><div class="shortcut-row"><span>π</span><span>Type <kbd>p</kbd> for pi</span></div></form></dialog>
+  <dialog class="ai-dialog" id="ai-dialog" aria-labelledby="ai-title">
+    <section class="ai-window">
+      <header class="ai-header"><div class="ai-heading-mark">✳</div><div class="ai-heading-copy"><h2 id="ai-title">Ask JS-Calc AI</h2></div><button class="icon-button ai-close" id="ai-close" aria-label="Close AI assistant">×</button></header>
+      <p class="ai-intro">Get a clear explanation, explore a concept, or solve a word problem.</p>
+      <div class="ai-suggestions" id="ai-suggestions"><button type="button" data-prompt="Explain my current calculation step by step.">Explain this</button><button type="button" data-prompt="Give me a similar practice problem based on my current calculation.">Practice problem</button><button type="button" data-prompt="What is the best way to solve my current calculation mentally?">Mental math tip</button></div>
+      <div class="ai-conversation" id="ai-conversation" aria-live="polite"><div class="ai-empty"><span>✳</span><p>Your AI conversation will appear here.</p></div></div>
+      <form id="ai-form" class="ai-form"><label class="sr-only" for="ai-prompt">Ask a math question</label><textarea id="ai-prompt" rows="2" maxlength="2000" placeholder="Ask a math question…" required></textarea><button class="ai-send" id="ai-send" aria-label="Send question">↑</button></form>
+      <button class="ai-settings-toggle" id="ai-settings-toggle" aria-expanded="false">⚙ API settings <span>Bring your own API key</span></button>
+      <form id="ai-settings" class="ai-settings" hidden>
+        <p class="ai-privacy">Your key stays in this browser session and is sent directly to the API endpoint you choose.</p>
+        <label for="ai-endpoint">API endpoint</label><input id="ai-endpoint" type="url" value="https://api.openai.com/v1/chat/completions" autocomplete="url">
+        <label for="ai-model">Model</label><input id="ai-model" value="gpt-4o-mini" autocomplete="off" maxlength="100">
+        <label for="ai-key">API key <span id="ai-key-state">Not set</span></label><input id="ai-key" type="password" placeholder="Paste your API key" autocomplete="off">
+        <button class="ai-save" type="submit">Save settings</button>
+      </form>
+      <p class="ai-disclaimer">AI can make mistakes. Check important answers.</p>
+    </section>
+  </dialog>
+</body>
 </html>

@@ -1,0 +1,10 @@
+{
+  "name": "JS-Calc Scientific Calculator",
+  "short_name": "JS-Calc",
+  "description": "A colorful scientific calculator.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101113",
+  "theme_color": "#101113",
+  "icons": [{ "src": "assets/favicon.ico", "sizes": "48x48 64x64", "type": "image/x-icon" }]
+}

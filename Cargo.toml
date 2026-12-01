@@ -1,0 +1,16 @@
+[package]
+name = "js-calc-core"
+version = "1.0.0"
+edition = "2021"
+description = "Rust/WebAssembly math engine for JS-Calc"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
